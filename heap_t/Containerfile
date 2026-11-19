@@ -2,6 +2,6 @@ FROM ubuntu
 
 RUN apt update && apt install libc-dev gcc libgmp3-dev vim valgrind python3 -y
 
-COPY tester.c
+COPY tester.c .
 COPY heap_t.h .
 COPY heap_t.c .
