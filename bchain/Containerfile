@@ -4,3 +4,9 @@ RUN apt update && apt install libc-dev gcc libgmp3-dev vim valgrind python3 -y
 
 COPY bchain.h .
 COPY bchain.c .
+COPY tx.h .
+COPY tx.c .
+COPY list_t.h .
+COPY list_t.c .
+COPY shainc.c .
+COPY rounds.c .
