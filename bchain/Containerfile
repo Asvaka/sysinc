@@ -10,3 +10,7 @@ COPY list_t.h .
 COPY list_t.c .
 COPY shainc.c .
 COPY rounds.c .
+COPY 4096_t.h .
+COPY biggmp.c .
+COPY bigkey.c .
+COPY bigrsa.c .

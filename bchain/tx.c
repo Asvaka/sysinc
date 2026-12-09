@@ -21,26 +21,15 @@ struct hash_tree_struct {
 	signtx *txtree; /* malloc to 	 numx_tx * sizeof(signtx) */
 };
 
-/*hash_tree hash_tree_new(signtx* txs, size_t num_tx) {
-	size_t i;
-	uint32_t* temp;
-	hash_tree h = malloc(sizeof(struct hash_tree_struct));
-	h.num_tx = num_tx;
-	h.merkle = malloc(2 * num_tx * sizeof(digest));
-	h.txtree = malloc(num_tx * sizeof(signtx));
+void/*signtx*/ sign_tx(struct tx_struct tx) {
+	uint64_t* in = (uint64_t*)&tx;
+	signtx stx;
 
-	memcpy(h.txtree, txs, num_tx);
+	/*stx.send_n = tx.send_n;
+	stx.chunks[0] = bigrsa('e', in);*/
 
-	memset(h.merkle, 0, 2 * num_tx * sizeof(digest));
-
-	for (i = (2*num_tx) - 1; i > num_tx - 1; i--) {
-		temp = sha256((void*)txs[i], sizeof(txs));
-		memcpy(h.merkle[i], temp, sizeof(uint32_t) * 8);
-		free(temp);
-	}
-
-	return h;
-}*/
+	bigrsa('e', in);
+}
 
 uint32_t* get_merkle(signtx* txs, size_t num_tx) {
 	size_t i;
@@ -74,26 +63,16 @@ uint32_t* get_merkle(signtx* txs, size_t num_tx) {
 }
 
 /*int main() {
+	struct tx_struct tx;
+	int i;
+
+	memset(tx.send_n, 1, KEY_SIZE * 8);
+	memset(tx.recv_n, 0, KEY_SIZE * 8);
+	tx.amount = 5;
+
+	sign_tx(tx);
 
 	return 0;
-}*/
-
-/*void append_tx(hash_tree h, signtx tx) {
-	if (h.capacity == h.num_tx) {
-		realloc(h.txtree, sizeof(signtx) * h.capacity * 2);
-		h.capacity *= 2;
-	}
-
-	h.txtree[num_tx] = tx;
-	h.num_tx += 1;
-}*/
-
-/*digest* get_merkle(hash_tree h) {
-	size_t i;
-
-	for (i = h.num_tx - 1; i > 0; i--) {
-
-	}
 }*/
 
 #endif

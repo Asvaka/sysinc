@@ -22,6 +22,6 @@ void bchain_append(bchain chain, block new);
 
 block bchain_latest(bchain chain);
 
-block block_new(bchain chain, digest m_root);
+block block_new(bchain chain/*, digest m_root*/);
 
 #endif

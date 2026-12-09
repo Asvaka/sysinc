@@ -1,5 +1,8 @@
 #include "bchain.h"
 
+/* So I access for dev purposes (and cause I'm out of time) */
+#include "tx.c"
+
 struct digest_struct {
 	/* sha256 - 8 * 32 = 256 */
 	uint32_t h[8];
@@ -48,14 +51,14 @@ block bchain_latest(bchain chain) {
 	return (block)list_get(chain->chain, chain->num_blocks-1);
 }
 
-block block_new(bchain chain, digest m_root) {
+block block_new(bchain chain/*, digest m_root*/) {
 	block b = malloc(sizeof(struct block_struct));
 	uint32_t* temp;
 	/*FILE *fp = fopen("/dev/urandom", "r");
 	size_t l;*/
 	temp = sha256((void*)bchain_latest(chain), sizeof(struct block_struct));
-	memcpy(b->prev_h.h, temp, 32);
-	b->tree_h = m_root;
+	memcpy(b->prev_h.h, temp, 32);:
+	/*b->tree_h = m_root;*/
 	b->time_s = 0;
 
 	/*l = fread(b->n_once, 4, 8, fp);
@@ -87,14 +90,21 @@ int main() {
 	bchain b = bchain_new();
 	block bl, g;
 	int i;
-	signtx stx = {0, 0, 0};
+
+	/* Couldn't implement transaction tracking in time */
+	/*signtx stx;
 	digest d;
 	uint32_t* temp;
 	
-        temp = get_merkle(&stx, 1);
-	memcpy(d.h, temp, 32);
+	memset(stx.send_n, 1, 64);
+	memset(stx.chunks, 2, 64 * 3);
+	stx.digest = malloc(32);
+	memset(stx.digest, 0, 32);
 
-	bl = block_new(b, d);
+    temp = get_merkle(&stx, 1);
+	memcpy(d.h, temp, 32);*/
+
+	bl = block_new(b/*, d*/);
 
 	printf("First block prev_h:\n");
 	for (i = 0; i < 8; i++) {

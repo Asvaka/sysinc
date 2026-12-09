@@ -1,6 +1,7 @@
 #include "bchain.h"
 #include <time.h>
 #include <stdint.h>
+#include "bigrsa.c"
 
 #define KEY_SIZE 4096 / 8 * sizeof(uint64_t)
 
